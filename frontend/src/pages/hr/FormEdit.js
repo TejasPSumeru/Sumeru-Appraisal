@@ -13,7 +13,7 @@ import {
 import './FormEdit.css';
 import FormPreview from './FormPreview';
 
-const FormEdit = ({ formId, onBack, onSave }) => {
+const FormEdit = ({ formId, initialForm, onBack, onSave }) => {
   // Preset option libraries to standardize forms
   const OPTION_PRESETS = {
     appraisalFivePoint: [
@@ -53,6 +53,12 @@ const FormEdit = ({ formId, onBack, onSave }) => {
     required: true
   });
   const [showPreview, setShowPreview] = useState(false);
+
+  const normalizeForm = (f) => {
+    if (!f) return f;
+    const normalizedQuestions = Array.isArray(f.questions) ? f.questions : [];
+    return { ...f, questions: normalizedQuestions };
+  };
 
   // Sample form data - in real app, this would come from API
   const sampleForms = {
@@ -116,13 +122,32 @@ const FormEdit = ({ formId, onBack, onSave }) => {
   useEffect(() => {
     // Simulate API call
     const timer = setTimeout(() => {
-      setForm(sampleForms[formId] || sampleForms[1]);
+      if (initialForm) {
+        setForm(normalizeForm(initialForm));
+      } else if (formId === 'new') {
+        // Blank form for creation: all primary fields empty, one empty question
+        setForm({
+          id: 'new',
+          title: '',
+          description: '',
+          category: 'Performance',
+          status: 'Draft',
+          author: '',
+          questions: [
+            { id: 1, type: 'rating', question: '', options: [], required: true }
+          ],
+          responseType: 'identified',
+          accessType: 'restricted'
+        });
+      } else {
+        setForm(normalizeForm(sampleForms[formId] || sampleForms[1]));
+      }
       setLoading(false);
-    }, 500);
+    }, 300);
 
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [formId]);
+  }, [formId, initialForm]);
 
   const handleFormChange = (field, value) => {
     setForm(prev => ({
@@ -134,7 +159,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
   const handleQuestionChange = (questionId, field, value) => {
     setForm(prev => ({
       ...prev,
-      questions: prev.questions.map(q => {
+      questions: (prev.questions || []).map(q => {
         if (q.id === questionId) {
           const updatedQuestion = { ...q, [field]: value };
           
@@ -154,9 +179,9 @@ const FormEdit = ({ formId, onBack, onSave }) => {
   const handleAddOption = (questionId) => {
     setForm(prev => ({
       ...prev,
-      questions: prev.questions.map(q => 
+      questions: (prev.questions || []).map(q => 
         q.id === questionId 
-          ? { ...q, options: [...(q.options || []), { label: '', points: 1 }] }
+          ? { ...q, options: [...(q.options || []), { label: '', points: (q.options?.length || 0) + 1 }] }
           : q
       )
     }));
@@ -165,7 +190,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
   const handleOptionLabelChange = (questionId, optionIndex, value) => {
     setForm(prev => ({
       ...prev,
-      questions: prev.questions.map(q => 
+      questions: (prev.questions || []).map(q => 
         q.id === questionId 
           ? { 
               ...q, 
@@ -183,7 +208,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
     const parsed = parseInt(pointsValue, 10) || 1;
     setForm(prev => ({
       ...prev,
-      questions: prev.questions.map(q => 
+      questions: (prev.questions || []).map(q => 
         q.id === questionId 
           ? { 
               ...q, 
@@ -200,7 +225,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
   const handleRemoveOption = (questionId, optionIndex) => {
     setForm(prev => ({
       ...prev,
-      questions: prev.questions.map(q => 
+      questions: (prev.questions || []).map(q => 
         q.id === questionId 
           ? { 
               ...q, 
@@ -222,19 +247,32 @@ const FormEdit = ({ formId, onBack, onSave }) => {
     }));
   };
 
+  const defaultRatingOptions = () => [
+    { label: '', points: 1 },
+    { label: '', points: 2 },
+    { label: '', points: 3 },
+    { label: '', points: 4 },
+    { label: '', points: 5 }
+  ];
+
   const handleAddQuestion = () => {
-    const newId = Math.max(...form.questions.map(q => q.id), 0) + 1;
+    const existing = Array.isArray(form.questions) ? form.questions : [];
+    const maxId = existing.length ? Math.max(...existing.map(q => q.id)) : 0;
+    const newId = maxId + 1;
+    const normalizedOptions = (newQuestion.options && newQuestion.options.length > 0)
+      ? newQuestion.options.map((opt, idx) => (typeof opt === 'string' ? { label: opt, points: idx + 1 } : opt))
+      : defaultRatingOptions();
     const question = {
       id: newId,
       type: 'rating',
       question: newQuestion.question,
-      options: newQuestion.options || [],
+      options: normalizedOptions,
       required: true
     };
     
     setForm(prev => ({
       ...prev,
-      questions: [...prev.questions, question]
+      questions: [...existing, question]
     }));
     
     setNewQuestion({
@@ -249,17 +287,17 @@ const FormEdit = ({ formId, onBack, onSave }) => {
   const handleDeleteQuestion = (questionId) => {
     setForm(prev => ({
       ...prev,
-      questions: prev.questions.filter(q => q.id !== questionId)
+      questions: (prev.questions || []).filter(q => q.id !== questionId)
     }));
   };
 
   const handleMoveQuestion = (questionId, direction) => {
     setForm(prev => {
-      const questions = [...prev.questions];
+      const questions = Array.isArray(prev.questions) ? [...prev.questions] : [];
       const index = questions.findIndex(q => q.id === questionId);
       const newIndex = direction === 'up' ? index - 1 : index + 1;
       
-      if (newIndex >= 0 && newIndex < questions.length) {
+      if (index !== -1 && newIndex >= 0 && newIndex < questions.length) {
         [questions[index], questions[newIndex]] = [questions[newIndex], questions[index]];
       }
       
@@ -328,7 +366,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
               className="form-title-input"
               value={form.title}
               onChange={(e) => handleFormChange('title', e.target.value)}
-              placeholder="Form Title"
+              placeholder="Title Form"
             />
             <div className="form-meta-header">
               <select
@@ -428,7 +466,11 @@ const FormEdit = ({ formId, onBack, onSave }) => {
               <h3>Form Questions</h3>
               <button 
                 className="btn-primary"
-                onClick={() => setShowAddQuestion(true)}
+                onClick={() => {
+                  // Prefill 1–5 default options when opening the modal for better UX spacing
+                  setNewQuestion({ type: 'rating', question: '', options: defaultRatingOptions(), required: true });
+                  setShowAddQuestion(true);
+                }}
               >
                 <FiPlus />
                 Add Question
@@ -436,7 +478,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
             </div>
 
             <div className="questions-list">
-              {form.questions.map((question, index) => (
+              {(form.questions || []).map((question, index) => (
                 <div key={question.id} className="question-edit-card">
                   <div className="question-header">
                     <div className="question-number">Q{index + 1}</div>
@@ -452,7 +494,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
                       <button 
                         className="action-btn move-down"
                         onClick={() => handleMoveQuestion(question.id, 'down')}
-                        disabled={index === form.questions.length - 1}
+                        disabled={index === (form.questions || []).length - 1}
                         title="Move Down"
                       >
                         <FiArrowDown />
@@ -471,11 +513,11 @@ const FormEdit = ({ formId, onBack, onSave }) => {
                     {/* Question type selector removed; rating scale by default */}
 
                     <div className="question-text-field">
-                      <label>Question Text:</label>
+                      <label>Question Label</label>
                       <textarea
                         value={question.question}
                         onChange={(e) => handleQuestionChange(question.id, 'question', e.target.value)}
-                        placeholder="Enter your question..."
+                        placeholder="Ex: The person works great in a team"
                         rows={2}
                       />
                     </div>
@@ -616,7 +658,7 @@ const FormEdit = ({ formId, onBack, onSave }) => {
                         })}
                         <button 
                           className="add-option-btn"
-                          onClick={() => setNewQuestion(prev => ({ ...prev, options: [...(prev.options || []), { label: '', points: 1 }] }))}
+                          onClick={() => setNewQuestion(prev => ({ ...prev, options: [...(prev.options || []), { label: '', points: (prev.options?.length || 0) + 1 }] }))}
                         >
                           <FiPlus />
                           Add Option

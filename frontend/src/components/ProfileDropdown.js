@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authService } from '../services/auth';
 import './ProfileDropdown.css';
 
 const ProfileDropdown = () => {
@@ -15,20 +14,9 @@ const ProfileDropdown = () => {
   });
   const dropdownRef = useRef(null);
 
-  // Load profile data from localStorage and auth service
+  // Load profile data from localStorage
   useEffect(() => {
-    const user = authService.getCurrentUser();
     const savedProfile = localStorage.getItem('employeeProfile');
-    
-    if (user) {
-      setProfileData(prev => ({
-        ...prev,
-        name: user.displayName || 'User',
-        email: user.email || 'user@company.com',
-        role: user.department || 'Employee'
-      }));
-    }
-    
     if (savedProfile) {
       const parsedProfile = JSON.parse(savedProfile);
       setProfileData(prev => ({
@@ -67,12 +55,10 @@ const ProfileDropdown = () => {
   };
 
   const handleLogout = () => {
-    // Use auth service to logout
-    authService.logout();
-    // Clear any additional stored data
+    // Clear any stored data
     localStorage.removeItem('leaveRequests');
     localStorage.removeItem('employeeProfile');
-    // Navigate to login page
+    // Navigate to login or home page
     navigate('/');
   };
 

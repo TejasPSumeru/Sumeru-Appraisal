@@ -1,0 +1,134 @@
+.dashboard {
+  display: flex;
+  height: 100vh; /* lock viewport height */
+  overflow: hidden; /* prevent window scrolling */
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px !important;
+  background-color: white;
+  padding: 40px;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* sidebar can scroll independently if needed */
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 12px; /* balanced spacing away from edges */
+  margin-bottom: 70px;
+}
+
+.logo-image {
+  height: 120px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block; /* avoid inline spacing quirks */
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===========================================
+   NAVIGATION FONT SIZES - EASY TO ADJUST
+   =========================================== */
+.dashboard .nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #1e3a8a !important;
+  text-decoration: none;
+  background-color: #f3f4f6;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  font-weight: 500;
+  font-size: 20px !important; /* 🔧 CHANGE THIS: Normal nav font size */
+}
+
+.dashboard .nav-item:hover {
+  background-color: #e5e7eb;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* 🔥 Fixed active state for main nav */
+.dashboard .nav-item.active {
+  background-color: #fbbf24 !important; /* force yellow */
+  color: #1e3a8a !important;
+  font-size: 22px !important; /* 🔧 CHANGE THIS: Active nav font size */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+/* Active state for submenu */
+.submenu-item.active-sub {
+  background-color: #fbbf24 !important; /* force yellow */
+  color: #1e3a8a !important;
+  font-weight: bold;
+}
+
+.nav-icon {
+  margin-right: 12px;
+  font-size: 16px;
+}
+
+/* Submenu under Feedback */
+.submenu {
+  display: flex;
+  flex-direction: column;
+  margin-left: 24px; /* Increased indent for better hierarchy */
+  margin-top: 8px;
+  gap: 4px;
+  width: calc(100% - 24px);
+}
+
+.submenu-item {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  text-decoration: none;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+  border: 1px solid transparent;
+}
+
+.submenu-item:hover {
+  background-color: #f1f5f9;
+  color: #475569;
+  transform: translateX(2px);
+}
+
+/* Active submenu item - lighter yellow with subtle accent */
+.submenu-item.active-sub {
+  background-color: #fef3c7 !important; /* Lighter shade of yellow */
+  color: #92400e !important; /* Darker text for contrast */
+  font-weight: 600;
+  font-size: 14px;
+  border-left: 3px solid #f59e0b !important; /* Subtle left border accent */
+  padding-left: 13px; /* Adjust for border */
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.1);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  background-color: #f5f5f5;
+  height: 100vh; /* fill remaining height */
+  overflow-y: auto; /* only content scrolls */
+}

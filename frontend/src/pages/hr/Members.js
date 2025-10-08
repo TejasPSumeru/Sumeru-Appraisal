@@ -13,13 +13,6 @@ const Members = ({ onBack }) => {
   const [deleteModalOpen, setDeleteModalOpen] = useState(false);
   const [memberPendingDelete, setMemberPendingDelete] = useState(null);
 
-  // Option lists to align with Create User form
-  const genders = ['Male', 'Female', 'Other'];
-  const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-  const employmentTypes = ['Permanent', 'Contract', 'Intern'];
-  const systemRoles = ['Employee', 'Manager', 'HR', 'Admin'];
-  const locations = ['Bangalore', 'Mumbai', 'Hyderabad', 'Remote'];
-
   // Demo data based on the provided Sumeru Digital team
   const demoMembers = [
     {
@@ -206,7 +199,6 @@ const Members = ({ onBack }) => {
   });
 
   const getRoleColor = (role) => {
-    if (!role) return 'role-employee';
     switch (role.toLowerCase()) {
       case 'ceo':
         return 'role-ceo';
@@ -214,12 +206,6 @@ const Members = ({ onBack }) => {
         return 'role-hr';
       case 'pm':
         return 'role-pm';
-      case 'manager':
-        return 'role-pm';
-      case 'admin':
-        return 'role-hr';
-      case 'employee':
-        return 'role-employee';
       case 'web developer':
         return 'role-developer';
       default:
@@ -329,34 +315,34 @@ const Members = ({ onBack }) => {
           <div className="header-item">View</div>
         </div>
         <div className="members-list-body">
-            {filteredMembers.map((member) => (
+          {filteredMembers.map((member) => (
             <div key={member.id} className="member-row minimal">
               <div className="member-cell member-name">
-                    <div className="member-avatar">
-                      {member.name.split(' ').map(n => n[0]).join('').toUpperCase()}
-                    </div>
-                    <div className="member-details">
+                <div className="member-avatar">
+                  {member.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                </div>
+                <div className="member-details">
                   <div className="member-name-text">{member.name}</div>
-                      <div className="member-phone">{member.phoneNumber}</div>
-                    </div>
-                  </div>
-              <div className="member-cell cell-ellipsis">{member.personalEmail || member.email}</div>
+                  <div className="member-phone">{member.phoneNumber}</div>
+                </div>
+              </div>
+              <div className="member-cell cell-ellipsis">{member.email}</div>
               <div className="member-cell cell-center">
-                <span className={`role-badge ${getRoleColor(member.systemRole || member.role)}`}>{member.systemRole || member.role}</span>
+                <span className={`role-badge ${getRoleColor(member.role)}`}>{member.role}</span>
               </div>
               <div className="member-cell cell-center">
-                  <div className="action-buttons">
-                    <button
-                      className="action-btn view-btn"
-                      onClick={() => handleView(member.id)}
-                      title="View"
-                    >
-                      <FiEye size={12} />
-                    </button>
-                  </div>
+                <div className="action-buttons">
+                  <button
+                    className="action-btn view-btn"
+                    onClick={() => handleView(member.id)}
+                    title="View"
+                  >
+                    <FiEye size={12} />
+                  </button>
+                </div>
               </div>
             </div>
-            ))}
+          ))}
         </div>
       </div>
 
@@ -426,335 +412,403 @@ const Members = ({ onBack }) => {
                 </div>
               </div>
 
-              <div className="member-details-grid">
-                <div className="detail-item">
-                  <label>Email:</label>
-                  {isEditMode ? (
-                    <input
-                      type="email"
-                      value={editedMember.personalEmail || editedMember.email || ''}
-                      onChange={(e) => handleInputChange('personalEmail', e.target.value)}
-                      className="edit-input"
-                      placeholder="name@example.com"
-                    />
-                  ) : (
-                    <span>{selectedMember.personalEmail || selectedMember.email || '—'}</span>
-                  )}
+              {/* Personal Details Section */}
+              <div className="details-section">
+                <h4>Personal Details</h4>
+                <div className="member-details-grid">
+                  <div className="detail-item">
+                    <label>Date of Birth:</label>
+                    {isEditMode ? (
+                      <input
+                        type="date"
+                        value={editedMember.dateOfBirth || ''}
+                        onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.dateOfBirth ? new Date(selectedMember.dateOfBirth).toLocaleDateString() : 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Gender:</label>
+                    {isEditMode ? (
+                      <select
+                        value={editedMember.gender || ''}
+                        onChange={(e) => handleInputChange('gender', e.target.value)}
+                        className="edit-select"
+                      >
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    ) : (
+                      <span>{selectedMember.gender || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Blood Group:</label>
+                    {isEditMode ? (
+                      <select
+                        value={editedMember.bloodGroup || ''}
+                        onChange={(e) => handleInputChange('bloodGroup', e.target.value)}
+                        className="edit-select"
+                      >
+                        <option value="">Select blood group</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                      </select>
+                    ) : (
+                      <span>{selectedMember.bloodGroup || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Phone:</label>
+                    {isEditMode ? (
+                      <input
+                        type="tel"
+                        value={editedMember.phoneNumber}
+                        onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.phoneNumber}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Personal Email:</label>
+                    {isEditMode ? (
+                      <input
+                        type="email"
+                        value={editedMember.personalEmail || editedMember.email}
+                        onChange={(e) => handleInputChange('personalEmail', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.personalEmail || selectedMember.email}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Address:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.address}
+                        onChange={(e) => handleInputChange('address', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.address}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Emergency Contact:</label>
+                    {isEditMode ? (
+                      <input
+                        type="tel"
+                        value={editedMember.emergencyContact || ''}
+                        onChange={(e) => handleInputChange('emergencyContact', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.emergencyContact || 'N/A'}</span>
+                    )}
+                  </div>
                 </div>
-                <div className="detail-item">
-                  <label>Department:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.department || ''}
-                      onChange={(e) => handleInputChange('department', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.department || '—'}</span>
-                  )}
+              </div>
+
+              {/* Work Information Section */}
+              <div className="details-section">
+                <h4>Work Information</h4>
+                <div className="member-details-grid">
+                  <div className="detail-item">
+                    <label>Employee ID:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.employeeId || ''}
+                        onChange={(e) => handleInputChange('employeeId', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.employeeId || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Position:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.position || ''}
+                        onChange={(e) => handleInputChange('position', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.position || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Department:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.department}
+                        onChange={(e) => handleInputChange('department', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.department}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Work Location:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.workLocation || ''}
+                        onChange={(e) => handleInputChange('workLocation', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.workLocation || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Hire Date:</label>
+                    {isEditMode ? (
+                      <input
+                        type="date"
+                        value={editedMember.hireDate}
+                        onChange={(e) => handleInputChange('hireDate', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{new Date(selectedMember.hireDate).toLocaleDateString()}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Employment Type:</label>
+                    {isEditMode ? (
+                      <select
+                        value={editedMember.employmentType || ''}
+                        onChange={(e) => handleInputChange('employmentType', e.target.value)}
+                        className="edit-select"
+                      >
+                        <option value="">Select type</option>
+                        <option value="Permanent">Permanent</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Intern">Intern</option>
+                      </select>
+                    ) : (
+                      <span>{selectedMember.employmentType || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Probation Months:</label>
+                    {isEditMode ? (
+                      <input
+                        type="number"
+                        value={editedMember.probationMonths || ''}
+                        onChange={(e) => handleInputChange('probationMonths', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.probationMonths || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Manager:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.manager || ''}
+                        onChange={(e) => handleInputChange('manager', e.target.value)}
+                        className="edit-input"
+                        placeholder="Manager name"
+                      />
+                    ) : (
+                      <span>{selectedMember.manager || 'N/A'}</span>
+                    )}
+                  </div>
                 </div>
-                <div className="detail-item">
-                  <label>Phone:</label>
-                  {isEditMode ? (
-                    <input
-                      type="tel"
-                      value={editedMember.phoneNumber || ''}
-                      onChange={(e) => handleInputChange('phoneNumber', e.target.value)}
-                      className="edit-input"
-                      placeholder="+91 ..."
-                    />
-                  ) : (
-                    <span>{selectedMember.phoneNumber || '—'}</span>
-                  )}
+              </div>
+
+              {/* Identity & Statutory Section */}
+              <div className="details-section">
+                <h4>Identity & Statutory</h4>
+                <div className="member-details-grid">
+                  <div className="detail-item">
+                    <label>PAN:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.pan || ''}
+                        onChange={(e) => handleInputChange('pan', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.pan || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Aadhaar:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.aadhaar || ''}
+                        onChange={(e) => handleInputChange('aadhaar', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.aadhaar || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>UAN:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.uan || ''}
+                        onChange={(e) => handleInputChange('uan', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.uan || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Passport Number:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.passportNumber || ''}
+                        onChange={(e) => handleInputChange('passportNumber', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.passportNumber || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Passport Expiry:</label>
+                    {isEditMode ? (
+                      <input
+                        type="date"
+                        value={editedMember.passportExpiry || ''}
+                        onChange={(e) => handleInputChange('passportExpiry', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.passportExpiry ? new Date(selectedMember.passportExpiry).toLocaleDateString() : 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Highest Qualification:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.highestQualification || ''}
+                        onChange={(e) => handleInputChange('highestQualification', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.highestQualification || 'N/A'}</span>
+                    )}
+                  </div>
                 </div>
-                <div className="detail-item">
-                  <label>Address:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.address || ''}
-                      onChange={(e) => handleInputChange('address', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.address || '—'}</span>
-                  )}
+              </div>
+
+              {/* Bank Details Section */}
+              <div className="details-section">
+                <h4>Bank Details</h4>
+                <div className="member-details-grid">
+                  <div className="detail-item">
+                    <label>Bank Account:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.bankAccount || ''}
+                        onChange={(e) => handleInputChange('bankAccount', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.bankAccount || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Bank Name:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.bankName || ''}
+                        onChange={(e) => handleInputChange('bankName', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.bankName || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>IFSC Code:</label>
+                    {isEditMode ? (
+                      <input
+                        type="text"
+                        value={editedMember.ifsc || ''}
+                        onChange={(e) => handleInputChange('ifsc', e.target.value)}
+                        className="edit-input"
+                      />
+                    ) : (
+                      <span>{selectedMember.ifsc || 'N/A'}</span>
+                    )}
+                  </div>
                 </div>
-                <div className="detail-item">
-                  <label>Hire Date:</label>
-                  {isEditMode ? (
-                    <input
-                      type="date"
-                      value={editedMember.hireDate || ''}
-                      onChange={(e) => handleInputChange('hireDate', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.hireDate ? new Date(selectedMember.hireDate).toLocaleDateString() : '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Employee ID:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.employeeId || ''}
-                      onChange={(e) => handleInputChange('employeeId', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.employeeId || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Work Location:</label>
-                  {isEditMode ? (
-                    <select
-                      value={editedMember.workLocation || ''}
-                      onChange={(e) => handleInputChange('workLocation', e.target.value)}
-                      className="edit-select"
-                    >
-                      <option value="">Select location</option>
-                      {locations.map(loc => (
-                        <option key={loc} value={loc}>{loc}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <span>{selectedMember.workLocation || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Employment Type:</label>
-                  {isEditMode ? (
-                    <select
-                      value={editedMember.employmentType || ''}
-                      onChange={(e) => handleInputChange('employmentType', e.target.value)}
-                      className="edit-select"
-                    >
-                      <option value="">Select type</option>
-                      {employmentTypes.map(t => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <span>{selectedMember.employmentType || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Probation (months):</label>
-                  {isEditMode ? (
-                    <input
-                      type="number"
-                      value={editedMember.probationMonths || ''}
-                      onChange={(e) => handleInputChange('probationMonths', e.target.value)}
-                      className="edit-input"
-                      min="0"
-                    />
-                  ) : (
-                    <span>{selectedMember.probationMonths || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Gender:</label>
-                  {isEditMode ? (
-                    <select
-                      value={editedMember.gender || ''}
-                      onChange={(e) => handleInputChange('gender', e.target.value)}
-                      className="edit-select"
-                    >
-                      <option value="">Select gender</option>
-                      {genders.map(g => (
-                        <option key={g} value={g}>{g}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <span>{selectedMember.gender || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Blood Group:</label>
-                  {isEditMode ? (
-                    <select
-                      value={editedMember.bloodGroup || ''}
-                      onChange={(e) => handleInputChange('bloodGroup', e.target.value)}
-                      className="edit-select"
-                    >
-                      <option value="">Select group</option>
-                      {bloodGroups.map(bg => (
-                        <option key={bg} value={bg}>{bg}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <span>{selectedMember.bloodGroup || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Date of Birth:</label>
-                  {isEditMode ? (
-                    <input
-                      type="date"
-                      value={editedMember.dateOfBirth || ''}
-                      onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.dateOfBirth ? new Date(selectedMember.dateOfBirth).toLocaleDateString() : '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>PAN:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.pan || ''}
-                      onChange={(e) => handleInputChange('pan', e.target.value.toUpperCase())}
-                      className="edit-input"
-                      placeholder="ABCDE1234F"
-                    />
-                  ) : (
-                    <span>{selectedMember.pan || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Aadhaar:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.aadhaar || ''}
-                      onChange={(e) => handleInputChange('aadhaar', e.target.value)}
-                      className="edit-input"
-                      placeholder="12 digits"
-                    />
-                  ) : (
-                    <span>{selectedMember.aadhaar || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>UAN:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.uan || ''}
-                      onChange={(e) => handleInputChange('uan', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.uan || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Passport No.:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.passportNumber || ''}
-                      onChange={(e) => handleInputChange('passportNumber', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.passportNumber || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Passport Expiry:</label>
-                  {isEditMode ? (
-                    <input
-                      type="date"
-                      value={editedMember.passportExpiry || ''}
-                      onChange={(e) => handleInputChange('passportExpiry', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.passportExpiry ? new Date(selectedMember.passportExpiry).toLocaleDateString() : '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Highest Qualification:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.highestQualification || ''}
-                      onChange={(e) => handleInputChange('highestQualification', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.highestQualification || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Bank Account:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.bankAccount || ''}
-                      onChange={(e) => handleInputChange('bankAccount', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.bankAccount || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Bank Name:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.bankName || ''}
-                      onChange={(e) => handleInputChange('bankName', e.target.value)}
-                      className="edit-input"
-                    />
-                  ) : (
-                    <span>{selectedMember.bankName || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>IFSC:</label>
-                  {isEditMode ? (
-                    <input
-                      type="text"
-                      value={editedMember.ifsc || ''}
-                      onChange={(e) => handleInputChange('ifsc', e.target.value.toUpperCase())}
-                      className="edit-input"
-                      placeholder="HDFC0001234"
-                    />
-                  ) : (
-                    <span>{selectedMember.ifsc || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>System Role:</label>
-                  {isEditMode ? (
-                    <select
-                      value={editedMember.systemRole || editedMember.role || ''}
-                      onChange={(e) => handleInputChange('systemRole', e.target.value)}
-                      className="edit-select"
-                    >
-                      <option value="">Select role</option>
-                      {systemRoles.map(r => (
-                        <option key={r} value={r}>{r}</option>
-                      ))}
-                    </select>
-                  ) : (
-                    <span>{selectedMember.systemRole || selectedMember.role || '—'}</span>
-                  )}
-                </div>
-                <div className="detail-item">
-                  <label>Status:</label>
-                  {isEditMode ? (
-                    <select
-                      value={(editedMember.active ? 'active' : 'inactive')}
-                      onChange={(e) => handleInputChange('active', e.target.value === 'active')}
-                      className="edit-select"
-                    >
-                      <option value="active">Active</option>
-                      <option value="inactive">Inactive</option>
-                    </select>
-                  ) : (
-                    <span className={`status-badge ${selectedMember.active ? 'active' : 'inactive'}`}>
-                      {selectedMember.active ? 'Active' : 'Inactive'}
-                    </span>
-                  )}
+              </div>
+
+              {/* System Access & Status Section */}
+              <div className="details-section">
+                <h4>System Access & Status</h4>
+                <div className="member-details-grid">
+                  <div className="detail-item">
+                    <label>System Role:</label>
+                    {isEditMode ? (
+                      <select
+                        value={editedMember.systemRole || editedMember.role || ''}
+                        onChange={(e) => handleInputChange('systemRole', e.target.value)}
+                        className="edit-select"
+                      >
+                        <option value="">Select role</option>
+                        <option value="Employee">Employee</option>
+                        <option value="Manager">Manager</option>
+                        <option value="HR">HR</option>
+                        <option value="Admin">Admin</option>
+                      </select>
+                    ) : (
+                      <span>{selectedMember.systemRole || selectedMember.role || 'N/A'}</span>
+                    )}
+                  </div>
+                  <div className="detail-item">
+                    <label>Status:</label>
+                    {isEditMode ? (
+                      <select
+                        value={editedMember.active ? 'active' : 'inactive'}
+                        onChange={(e) => handleInputChange('active', e.target.value === 'active')}
+                        className="edit-select"
+                      >
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                      </select>
+                    ) : (
+                      <span className={`status-badge ${selectedMember.active ? 'active' : 'inactive'}`}>
+                        {selectedMember.active ? 'Active' : 'Inactive'}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,0 +1,378 @@
+.hierarchy-page {
+  padding: 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.hierarchy-header {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.hierarchy-header h1 {
+  color: #1e40af;
+  font-size: 28px;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.hierarchy-header p {
+  color: #6b7280;
+  font-size: 16px;
+  margin: 0;
+}
+
+.hierarchy-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.hierarchy-tree {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-x: auto;
+}
+
+.hierarchy-level {
+  margin-bottom: 30px;
+}
+
+.level-header {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.level-header h3 {
+  color: #1e40af;
+  font-size: 18px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.employees-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.employee-container {
+  position: relative;
+}
+
+.employee-card {
+  background: #f9fafb;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.employee-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  transform: translateY(-2px);
+}
+
+.employee-card.selected {
+  border-color: #fbbf24;
+  background: #fef3c7;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.2);
+}
+
+.employee-avatar {
+  font-size: 32px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.employee-info {
+  flex: 1;
+}
+
+.employee-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 5px 0;
+}
+
+.employee-position {
+  font-size: 14px;
+  color: #1e40af;
+  margin: 0 0 3px 0;
+  font-weight: 500;
+}
+
+.employee-department {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.employee-status {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.status-badge.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.reports-container {
+  margin-top: 20px;
+  margin-left: 30px;
+  position: relative;
+}
+
+.reports-container::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: -10px;
+  width: 2px;
+  height: 20px;
+  background: #d1d5db;
+}
+
+.employee-details {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 0;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  border-radius: 12px 12px 0 0;
+}
+
+.details-header h2 {
+  color: #1e40af;
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.close-btn:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.details-content {
+  padding: 30px;
+}
+
+.employee-profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-avatar {
+  font-size: 40px;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f3f4f6;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-info h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 5px 0;
+}
+
+.profile-info p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 3px 0;
+}
+
+.reporting-structure h4 {
+  color: #1e40af;
+  font-size: 16px;
+  margin: 0 0 20px 0;
+  font-weight: 600;
+}
+
+.reporting-structure h5 {
+  color: #374151;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+.managers, .direct-reports {
+  margin-bottom: 20px;
+}
+
+.manager-item, .report-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: #f9fafb;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+
+.manager-item:hover, .report-item:hover {
+  background: #f3f4f6;
+}
+
+.manager-avatar, .report-avatar {
+  font-size: 20px;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.manager-name, .report-name {
+  font-weight: 500;
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.manager-position, .report-position {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.no-reports {
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+  padding: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .hierarchy-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .employee-details {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .hierarchy-page {
+    padding: 15px;
+  }
+  
+  .hierarchy-header {
+    padding: 20px;
+  }
+  
+  .hierarchy-header h1 {
+    font-size: 24px;
+  }
+  
+  .hierarchy-tree {
+    padding: 20px;
+  }
+  
+  .employees-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .employee-card {
+    padding: 15px;
+  }
+  
+  .employee-avatar {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .employee-name {
+    font-size: 14px;
+  }
+  
+  .employee-position {
+    font-size: 12px;
+  }
+  
+  .employee-department {
+    font-size: 11px;
+  }
+  
+  .details-content {
+    padding: 20px;
+  }
+  
+  .profile-avatar {
+    font-size: 32px;
+    width: 50px;
+    height: 50px;
+  }
+}

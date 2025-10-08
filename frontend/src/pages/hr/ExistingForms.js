@@ -8,14 +8,28 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
   const [currentView, setCurrentView] = useState('list'); // deprecated navigation state, retained for minimal diff
   const [selectedFormId, setSelectedFormId] = useState(null);
 
-  // Sample appraisal questionnaire forms
+  const fivePoint = [
+    { label: '', points: 1 },
+    { label: '', points: 2 },
+    { label: '', points: 3 },
+    { label: '', points: 4 },
+    { label: '', points: 5 }
+  ];
+
+  const makeQuestions = () => ([
+    { id: 1, type: 'rating', question: '', options: [...fivePoint], required: true },
+    { id: 2, type: 'rating', question: '', options: [...fivePoint], required: true },
+    { id: 3, type: 'rating', question: '', options: [...fivePoint], required: true }
+  ]);
+
+  // Sample appraisal questionnaire forms (now include questions arrays)
   const initialForms = [
     {
       id: 1,
       title: 'Annual Performance Review',
       description: 'Comprehensive annual performance evaluation form for all employees',
       category: 'Performance',
-      questions: 15,
+      questions: makeQuestions(),
       createdDate: '2024-01-15',
       lastModified: '2024-01-20',
       status: 'Active',
@@ -27,7 +41,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
       title: '360-Degree Feedback Form',
       description: 'Multi-source feedback form for comprehensive employee evaluation',
       category: 'Feedback',
-      questions: 12,
+      questions: makeQuestions(),
       createdDate: '2024-01-10',
       lastModified: '2024-01-18',
       status: 'Active',
@@ -39,7 +53,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
       title: 'Manager Self-Assessment',
       description: 'Self-evaluation form for managers to assess their leadership skills',
       category: 'Leadership',
-      questions: 18,
+      questions: makeQuestions(),
       createdDate: '2024-01-05',
       lastModified: '2024-01-15',
       status: 'Active',
@@ -51,7 +65,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
       title: 'Team Collaboration Assessment',
       description: 'Form to evaluate team collaboration and communication skills',
       category: 'Teamwork',
-      questions: 10,
+      questions: makeQuestions(),
       createdDate: '2023-12-20',
       lastModified: '2024-01-12',
       status: 'Active',
@@ -63,7 +77,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
       title: 'Goal Setting Review',
       description: 'Quarterly goal setting and achievement review form',
       category: 'Goals',
-      questions: 8,
+      questions: makeQuestions(),
       createdDate: '2023-12-15',
       lastModified: '2024-01-08',
       status: 'Draft',
@@ -75,7 +89,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
       title: 'Skills Development Assessment',
       description: 'Form to assess employee skills and development needs',
       category: 'Development',
-      questions: 14,
+      questions: makeQuestions(),
       createdDate: '2023-12-10',
       lastModified: '2023-12-28',
       status: 'Active',
@@ -135,7 +149,6 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
 
   const handleCopy = (formId) => {
     console.log('Copy form:', formId);
-    // TODO: Implement copy functionality
   };
 
   const handleDelete = (form) => {
@@ -171,6 +184,8 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
       return updated;
     });
   };
+
+  const getQuestionCount = (form) => Array.isArray(form.questions) ? form.questions.length : (typeof form.questions === 'number' ? form.questions : 0);
 
   return (
     <div className="existing-forms-container">
@@ -265,7 +280,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
                       <FiEye size={14} />
                       <span>View</span>
                     </button>
-                    <button role="menuitem" className="menu-item" onClick={() => { onEdit && onEdit(form.id); setOpenMenuId(null); }}>
+                    <button role="menuitem" className="menu-item" onClick={() => { onEdit && onEdit(form); setOpenMenuId(null); }}>
                       <FiEdit size={14} />
                       <span>Edit</span>
                     </button>
@@ -288,7 +303,7 @@ const ExistingForms = ({ onCreate, onEdit, onView, onAssign }) => {
               <div className="form-stats">
                 <div className="stat-item">
                   <span className="stat-label">Questions:</span>
-                  <span className="stat-value">{form.questions}</span>
+                  <span className="stat-value">{getQuestionCount(form)}</span>
                 </div>
                 <div className="stat-item">
                   <span className="stat-label">Responses:</span>

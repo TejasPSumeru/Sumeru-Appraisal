@@ -28,20 +28,47 @@ const HrDashboard = () => {
   const [appraisalSubmenuOpen, setAppraisalSubmenuOpen] = useState(false);
   const [activeFormId, setActiveFormId] = useState(null);
   const [activeFormTitle, setActiveFormTitle] = useState('');
+  const [activeFormData, setActiveFormData] = useState(null);
+
+  const ensureDemoQuestions = (form) => {
+    if (form && Array.isArray(form.questions) && form.questions.length > 0) return form;
+    const demoOptions = [
+      { label: '', points: 1 },
+      { label: '', points: 2 },
+      { label: '', points: 3 },
+      { label: '', points: 4 },
+      { label: '', points: 5 }
+    ];
+    const demoQuestions = [
+      { id: 1, type: 'rating', question: '', options: [...demoOptions], required: true },
+      { id: 2, type: 'rating', question: '', options: [...demoOptions], required: true },
+      { id: 3, type: 'rating', question: '', options: [...demoOptions], required: true }
+    ];
+    return { ...form, questions: demoQuestions };
+  };
 
   const showFormList = () => {
     setCurrentView('existingForms');
     setActiveFormId(null);
+    setActiveFormData(null);
   };
 
   const handleCreateForm = () => {
     setCurrentView('editForm');
     setActiveFormId('new');
+    setActiveFormData(null);
   };
 
-  const handleEditForm = (formId) => {
+  const handleEditForm = (formOrId) => {
     setCurrentView('editForm');
-    setActiveFormId(formId);
+    if (typeof formOrId === 'object' && formOrId) {
+      const enriched = ensureDemoQuestions(formOrId);
+      setActiveFormId(enriched.id);
+      setActiveFormData(enriched);
+    } else {
+      setActiveFormId(formOrId);
+      setActiveFormData(null);
+    }
   };
 
   const handleViewForm = (formId) => {
@@ -127,7 +154,7 @@ const HrDashboard = () => {
 
   // Date filtering functions
   const filterAttendanceByDate = (date) => {
-    return attendanceData.filter((employee) => {
+    return attendanceData.filter(employee => {
       const employeeDate = new Date(employee.date);
       return employeeDate.toDateString() === date.toDateString();
     });
@@ -196,7 +223,7 @@ const HrDashboard = () => {
         <div className="logo-section">
           <img src="/Sumeru_Logo.png" alt="Sumeru Logo" className="logo" />
         </div>
-
+        
         <nav className="nav-menu">
           <div
             className={`nav-item ${currentView === 'dashboard' ? 'active' : ''}`}
@@ -270,7 +297,7 @@ const HrDashboard = () => {
             <p>This section will show appraisal forms and allow HR to manage them.</p>
           </div>
         ) : currentView === 'editForm' ? (
-          <FormEdit formId={activeFormId} onBack={showFormList} onSave={showFormList} />
+          <FormEdit formId={activeFormId} initialForm={activeFormData} onBack={showFormList} onSave={showFormList} />
         ) : currentView === 'viewForm' ? (
           <FormView formId={activeFormId} onBack={showFormList} onEdit={handleEditForm} />
         ) : currentView === 'assignForm' ? (
@@ -281,12 +308,7 @@ const HrDashboard = () => {
             onSave={handleAssignmentSave}
           />
         ) : currentView === 'existingForms' ? (
-          <ExistingForms
-            onCreate={handleCreateForm}
-            onEdit={handleEditForm}
-            onView={handleViewForm}
-            onAssign={handleAssignForm}
-          />
+          <ExistingForms onCreate={handleCreateForm} onEdit={handleEditForm} onView={handleViewForm} onAssign={handleAssignForm} />
         ) : (
           <>
             {/* Header */}
@@ -333,27 +355,9 @@ const HrDashboard = () => {
                   {isDatePickerOpen && (
                     <div className="date-picker-dropdown">
                       <div className="date-picker-header">
-                        <button
-                          className="date-nav-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigateDate(-1);
-                          }}
-                        >
-                          ←
-                        </button>
-                        <span className="current-date-display">
-                          {selectedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                        </span>
-                        <button
-                          className="date-nav-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigateDate(1);
-                          }}
-                        >
-                          →
-                        </button>
+                        <button className="date-nav-btn" onClick={(e) => { e.stopPropagation(); navigateDate(-1); }}>←</button>
+                        <span className="current-date-display">{selectedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
+                        <button className="date-nav-btn" onClick={(e) => { e.stopPropagation(); navigateDate(1); }}>→</button>
                       </div>
 
                       <div className="date-picker-calendar">
@@ -372,10 +376,8 @@ const HrDashboard = () => {
                             const year = selectedDate.getFullYear();
                             const month = selectedDate.getMonth();
                             const firstDay = new Date(year, month, 1);
-                            const lastDay = new Date(year, month + 1, 0);
                             const startDate = new Date(firstDay);
                             startDate.setDate(startDate.getDate() - firstDay.getDay());
-
                             const days = [];
                             for (let i = 0; i < 42; i++) {
                               const date = new Date(startDate);
@@ -383,16 +385,8 @@ const HrDashboard = () => {
                               const isCurrentMonth = date.getMonth() === month;
                               const isSelected = date.toDateString() === selectedDate.toDateString();
                               const isToday = date.toDateString() === new Date().toDateString();
-
                               days.push(
-                                <button
-                                  key={i}
-                                  className={`calendar-day ${isCurrentMonth ? 'current-month' : 'other-month'} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}`}
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleDateChange(date);
-                                  }}
-                                >
+                                <button key={i} className={`calendar-day ${isCurrentMonth ? 'current-month' : 'other-month'} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}`} onClick={(e) => { e.stopPropagation(); handleDateChange(date); }}>
                                   {date.getDate()}
                                 </button>
                               );
@@ -403,15 +397,7 @@ const HrDashboard = () => {
                       </div>
 
                       <div className="date-picker-actions">
-                        <button
-                          className="today-btn"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleDateChange(new Date());
-                          }}
-                        >
-                          Today
-                        </button>
+                        <button className="today-btn" onClick={(e) => { e.stopPropagation(); handleDateChange(new Date()); }}>Today</button>
                       </div>
                     </div>
                   )}
@@ -433,9 +419,7 @@ const HrDashboard = () => {
                                 <span className="time-label">Check In</span>
                                 <div className="time-values-column">
                                   {employee.checkIns.map((time, idx) => (
-                                    <span key={`in-${employee.id}-${idx}`} className="time-value">
-                                      {time}
-                                    </span>
+                                    <span key={`in-${employee.id}-${idx}`} className="time-value">{time}</span>
                                   ))}
                                 </div>
                               </div>
@@ -446,12 +430,7 @@ const HrDashboard = () => {
                                 <span className="time-label">Check Out</span>
                                 <div className="time-values-column">
                                   {employee.checkOuts.map((time, idx) => (
-                                    <span
-                                      key={`out-${employee.id}-${idx}`}
-                                      className={`time-value ${time === 'Pending' ? 'pending' : ''}`}
-                                    >
-                                      {time}
-                                    </span>
+                                    <span key={`out-${employee.id}-${idx}`} className={`time-value ${time === 'Pending' ? 'pending' : ''}`}>{time}</span>
                                   ))}
                                 </div>
                               </div>
@@ -460,9 +439,7 @@ const HrDashboard = () => {
                         </div>
                         <div className="attendance-actions">
                           <span className="total-hours">{employee.totalHours}</span>
-                          <div className="edit-icon">
-                            <FiEdit3 />
-                          </div>
+                          <div className="edit-icon"><FiEdit3 /></div>
                         </div>
                       </div>
                     ))
@@ -473,9 +450,7 @@ const HrDashboard = () => {
                   )}
                 </div>
 
-                <button className="view-full-report-btn" onClick={() => setIsAttendanceModalOpen(true)}>
-                  View Full Report
-                </button>
+                <button className="view-full-report-btn" onClick={() => setIsAttendanceModalOpen(true)}>View Full Report</button>
               </div>
 
               {/* Leave & Requests Section */}
@@ -566,9 +541,7 @@ const HrDashboard = () => {
                                 <span className="time-label">Check In</span>
                                 <div className="time-values-column">
                                   {employee.checkIns.map((t, idx) => (
-                                    <span key={`in-${employee.id}-${idx}`} className="time-value">
-                                      {t}
-                                    </span>
+                                    <span key={`in-${employee.id}-${idx}`} className="time-value">{t}</span>
                                   ))}
                                 </div>
                               </div>
@@ -580,12 +553,7 @@ const HrDashboard = () => {
                                 <span className="time-label">Check Out</span>
                                 <div className="time-values-column">
                                   {employee.checkOuts.map((t, idx) => (
-                                    <span
-                                      key={`out-${employee.id}-${idx}`}
-                                      className={`time-value ${t === 'Pending' ? 'pending' : ''}`}
-                                    >
-                                      {t}
-                                    </span>
+                                    <span key={`out-${employee.id}-${idx}`} className={`time-value ${t === 'Pending' ? 'pending' : ''}`}>{t}</span>
                                   ))}
                                 </div>
                               </div>
@@ -595,9 +563,7 @@ const HrDashboard = () => {
 
                         <div className="attendance-actions">
                           <span className="total-hours">{employee.totalHours}</span>
-                          <div className="edit-icon">
-                            <FiEdit3 />
-                          </div>
+                          <div className="edit-icon"><FiEdit3 /></div>
                         </div>
                       </div>
                     ))
@@ -650,21 +616,15 @@ const HrDashboard = () => {
                           onClick={() => setExpandedCorrectionId(isOpen ? null : item.id)}
                           role="button"
                           tabIndex={0}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') setExpandedCorrectionId(isOpen ? null : item.id);
-                          }}
+                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setExpandedCorrectionId(isOpen ? null : item.id); }}
                         >
                           <div className="correction-card-info">
                             <div className="correction-card-name">{item.name}</div>
                             <div className="correction-card-reason">{item.reason}</div>
                             {isOpen && (
                               <div className="correction-detail">
-                                <div className="detail-line">
-                                  Request manual {item.reason.toLowerCase().includes('checkin') ? 'check-in' : 'checkout'} for <strong>{item.requestedTime}</strong>.
-                                </div>
-                                <div className="detail-reason">
-                                  Reason : <span>{item.reason}</span>
-                                </div>
+                                <div className="detail-line">Request manual {item.reason.toLowerCase().includes('checkin') ? 'check-in' : 'checkout'} for <strong>{item.requestedTime}</strong>.</div>
+                                <div className="detail-reason">Reason : <span>{item.reason}</span></div>
                               </div>
                             )}
                           </div>

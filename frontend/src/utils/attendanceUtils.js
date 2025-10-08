@@ -73,7 +73,7 @@ export const recordCheckIn = () => {
     todayRecord = {
       date: today,
       sessions: [],
-      status: 'present'
+      status: 'Present'
     };
     attendanceData.push(todayRecord);
   }
@@ -150,7 +150,7 @@ export const getAttendedDaysInCurrentMonth = () => {
     const recordDate = new Date(record.date);
     return recordDate.getFullYear() === year && 
            recordDate.getMonth() === month && 
-           record.status === 'present';
+           record.status === '';
   }).length;
 };
 

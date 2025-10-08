@@ -394,6 +394,21 @@ const CreateUser = ({ onBack }) => {
                   ))}
                 </select>
               </div>
+              <div className="form-group">
+                <label htmlFor="bloodGroup">Blood Group *</label>
+                <select
+                  id="bloodGroup"
+                  name="bloodGroup"
+                  value={formData.bloodGroup}
+                  onChange={handleInputChange}
+                  required
+                >
+                  <option value="">Select blood group</option>
+                  {bloodGroups.map(bg => (
+                    <option key={bg} value={bg}>{bg}</option>
+                  ))}
+                </select>
+              </div>
             </div>
           </div>
 

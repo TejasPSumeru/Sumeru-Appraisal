@@ -83,11 +83,35 @@ const Sidebar = () => {
         </NavLink>
         
         <NavLink 
+          to="/employee/dashboard/leave"
+          className={`sidebar-btn${getActiveState('/employee/dashboard/leave') ? ' active' : ''}`}
+        >
+          <span className="sidebar-icon">📄</span>
+          Leave
+        </NavLink>
+        
+        <NavLink 
           to="/employee/dashboard/appraisal"
           className={`sidebar-btn${getActiveState('/employee/dashboard/appraisal') ? ' active' : ''}`}
         >
           <span className="sidebar-icon">📋</span>
           Appraisal
+        </NavLink>
+        
+        <NavLink 
+          to="/employee/dashboard/hierarchy"
+          className={`sidebar-btn${getActiveState('/employee/dashboard/hierarchy') ? ' active' : ''}`}
+        >
+          <span className="sidebar-icon">📁</span>
+          Hierarchy
+        </NavLink>
+        
+        <NavLink 
+          to="/employee/dashboard/policy"
+          className={`sidebar-btn${getActiveState('/employee/dashboard/policy') ? ' active' : ''}`}
+        >
+          <span className="sidebar-icon">🛡️</span>
+          Policy
         </NavLink>
       </nav>
     </aside>

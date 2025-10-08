@@ -1,93 +1,126 @@
 .sidebar-root {
-  width: 250px;
+  width: 220px;
+  background: #ffffff;
+  border-right: 1px solid #e5e5e5;
+  padding: 0;
+  position: fixed;
+  left: 0;
+  top: 0;
   height: 100vh;
-  background: white;
-  box-shadow: 2px 0 8px rgba(0,0,0,0.08);
+  z-index: 100;
+  transition: all 0.3s ease;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-top: 18px;
-  box-sizing: border-box;
-  z-index: 1000;
-  position: fixed;
-  top: 0;
-  left: 0;
 }
 
 .sidebar-logo {
-  margin-bottom: 18px;
+  padding: 12px 24px 8px 24px;
+  margin-bottom: 16px;
+  margin-top: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .logo-img {
-  width: 100px;
-  height: auto;
-  margin-bottom: 12px;
+  width: 175px;
+  height: 124px;
+  border-radius: 34px;
+  object-fit: cover;
+  box-shadow: none;
 }
 
 .sidebar-menu {
-  width: 100%;
+  padding: 0 8px 12px 8px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
+  flex: 1;
+  justify-content: flex-start;
+  align-items: stretch;
 }
 
 .sidebar-btn, .sidebar-sub-btn {
-  width: 90%;
-  background: #f7f8fa;
-  color: #0a3578;
-  font-weight: 600;
-  font-size: 20px;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 12px;
   display: flex;
   align-items: center;
-  box-shadow: 0 2px 3px rgba(50,80,130,0.06);
-  margin: 0 auto;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background: transparent;
+  border: 1px solid #e9ecef;
+  box-shadow: none;
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
   text-decoration: none;
 }
 
 .sidebar-btn.active {
-  background: #ffbc13;
-  color: #0a3578;
-  box-shadow: 0 4px 8px rgba(255,188,19,0.18);
+  background: #f5f7fa;
+  border-color: #e3e7ee;
+  color: #000000;
 }
 
 .sidebar-btn .sidebar-icon,
 .sidebar-sub-btn .sidebar-icon {
-  font-size: 22px;
-  margin-right: 14px;
+  width: 24px;
+  height: 24px;
+  color: #000000;
+  flex-shrink: 0;
+}
+
+.sidebar-btn span,
+.sidebar-sub-btn span {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
 }
 
 .sidebar-submenu {
+  position: absolute;
+  left: 10px;
+  top: 100%;
+  width: calc(100% - 20px);
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
+  z-index: 10;
   margin-top: 4px;
-  padding-left: 24px;
+  max-height: 100px;
+  overflow: hidden;
+  border: 1px solid #e9ecef;
 }
 
 .sidebar-sub-btn {
-  width: 86%;
-  background: #fff;
-  font-size: 16px;
-  color: #0a3578;
-  font-weight: 500;
-  border-radius: 9px;
-  margin: 0 auto;
-  padding: 8px 16px;
   display: flex;
   align-items: center;
-  box-shadow: none;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  background: transparent;
+  min-height: 32px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .sidebar-sub-btn.active {
-  background: #e0efff;
-  color: #0a3578;
+  background: #f7f9fc;
+  color: #000000;
+}
+
+.sidebar-sub-btn:hover {
+  background: #f7f9fc;
 }
 
 .sidebar-btn:focus, .sidebar-sub-btn:focus {
@@ -101,23 +134,64 @@
 
 /* Hover effects */
 .sidebar-btn:hover:not(.active) {
-  background: #eef2f5;
-  transform: translateY(-1px);
+  background: #f7f9fc;
 }
 
-.sidebar-sub-btn:hover:not(.active) {
-  background: #f5f7fa;
+/* Custom scrollbar for webkit browsers */
+.sidebar-root::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-root::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.sidebar-root::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.sidebar-root::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 /* Mobile responsiveness */
 @media (max-width: 768px) {
   .sidebar-root {
+    width: 200px;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
   }
   
   .sidebar-root.mobile-open {
     transform: translateX(0);
+  }
+  
+  .logo-img {
+    width: 120px;
+    height: 85px;
+  }
+  
+  .sidebar-btn span,
+  .sidebar-sub-btn span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-root {
+    width: 180px;
+  }
+  
+  .logo-img {
+    width: 100px;
+    height: 71px;
+  }
+  
+  .sidebar-btn span,
+  .sidebar-sub-btn span {
+    font-size: 13px;
   }
 }
 
