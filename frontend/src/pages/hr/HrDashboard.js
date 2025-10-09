@@ -246,42 +246,40 @@ const HrDashboard = () => {
             <FiUsers className="nav-icon" />
             <span>Members</span>
           </div>
-          <div className="nav-group">
-            <div
-              className={`nav-item ${
-                currentView === 'appraisal' ||
-                currentView === 'editForm' ||
-                currentView === 'existingForms' ||
-                currentView === 'viewForm' ||
-                currentView === 'assignForm'
-                  ? 'active'
-                  : ''
-              }`}
-              onClick={() => setAppraisalSubmenuOpen(!appraisalSubmenuOpen)}
-            >
-              <FiFileText className="nav-icon" />
-              <span>Appraisal</span>
-              <span className={`nav-arrow ${appraisalSubmenuOpen ? 'open' : ''}`}>▼</span>
-            </div>
-            {appraisalSubmenuOpen && (
-              <div className="nav-submenu">
-                <div
-                  className={`nav-subitem ${currentView === 'editForm' && activeFormId === 'new' ? 'active' : ''}`}
-                  onClick={handleCreateForm}
-                >
-                  <FiClipboard className="nav-icon" />
-                  <span>Create Form</span>
-                </div>
-                <div
-                  className={`nav-subitem ${currentView === 'existingForms' ? 'active' : ''}`}
-                  onClick={showFormList}
-                >
-                  <FiFileText className="nav-icon" />
-                  <span>Existing Forms</span>
-                </div>
-              </div>
-            )}
+          <div
+            className={`nav-item ${
+              currentView === 'appraisal' ||
+              currentView === 'editForm' ||
+              currentView === 'existingForms' ||
+              currentView === 'viewForm' ||
+              currentView === 'assignForm'
+                ? 'active'
+                : ''
+            }`}
+            onClick={() => setAppraisalSubmenuOpen(!appraisalSubmenuOpen)}
+          >
+            <FiFileText className="nav-icon" />
+            <span>Appraisal</span>
+            <span className={`nav-arrow ${appraisalSubmenuOpen ? 'open' : ''}`}>▼</span>
           </div>
+          {appraisalSubmenuOpen && (
+            <div className="nav-submenu">
+              <div
+                className={`nav-subitem ${currentView === 'editForm' && activeFormId === 'new' ? 'active' : ''}`}
+                onClick={handleCreateForm}
+              >
+                <FiClipboard className="nav-icon" />
+                <span>Create Forms</span>
+              </div>
+              <div
+                className={`nav-subitem ${currentView === 'existingForms' ? 'active' : ''}`}
+                onClick={showFormList}
+              >
+                <FiFileText className="nav-icon" />
+                <span>Existing Forms</span>
+              </div>
+            </div>
+          )}
         </nav>
       </div>
 
@@ -327,21 +325,7 @@ const HrDashboard = () => {
             </div>
 
             <div className="dashboard-grid">
-              {/* Top Performer Card */}
-              <div className="top-performer-card">
-                <h3>Top Performer of the Month</h3>
-                <div className="performer-content">
-                  <div className="performer-info">
-                    <div className="performer-badge">ABC</div>
-                    <p>Junior Web Developer</p>
-                  </div>
-                  <div className="performer-image">
-                    <img src="/api/placeholder/100/100" alt="Top Performer" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Attendance Overview - Full Height */}
+              {/* Attendance Overview - Main Content Area */}
               <div className="attendance-overview">
                 <div className="section-header">
                   <h3>Attendance Overview</h3>
@@ -451,6 +435,20 @@ const HrDashboard = () => {
                 </div>
 
                 <button className="view-full-report-btn" onClick={() => setIsAttendanceModalOpen(true)}>View Full Report</button>
+              </div>
+
+              {/* Top Performer Card */}
+              <div className="top-performer-card">
+                <h3>Top Performer of the Month</h3>
+                <div className="performer-content">
+                  <div className="performer-info">
+                    <div className="performer-badge">ABC</div>
+                    <p>Junior Web Developer</p>
+                  </div>
+                  <div className="performer-image">
+                    <img src="/api/placeholder/100/100" alt="Top Performer" />
+                  </div>
+                </div>
               </div>
 
               {/* Leave & Requests Section */}

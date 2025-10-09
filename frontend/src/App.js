@@ -10,22 +10,22 @@ import AuthGuard from './components/AuthGuard';
 import LoginPage from './pages/login/LoginPage';
 
 // Employee pages
-import EmployeeDashboard from './pages/employee/src/pages/DashboardPage';
-import Insights from './pages/employee/src/pages/Insights';
-import Members from './pages/employee/src/pages/Members';
-import Appraisal from './pages/employee/src/pages/Appraisal';
-import AppraisalForm from './pages/employee/src/pages/AppraisalForm';
-import AppraisalView from './pages/employee/src/pages/AppraisalView';
-import RequestLeave from './pages/employee/src/pages/RequestLeave';
-import TimeOff from './pages/employee/src/pages/TimeOff';
-import LeaveHistory from './pages/employee/src/pages/LeaveHistory';
-import AttendanceTracker from './pages/employee/src/pages/AttendanceTracker';
-import ProfilePage from './pages/employee/src/pages/ProfilePage';
-import SendFeedback from './pages/employee/src/pages/SendFeedback';
-import ReceiveFeedback from './pages/employee/src/pages/ReceiveFeedback';
-import Leave from './pages/employee/src/pages/Leave';
-import Hierarchy from './pages/employee/src/pages/Hierarchy';
-import Policy from './pages/employee/src/pages/Policy';
+import EmployeeDashboard from './pages/employee/DashboardPage';
+import Insights from './pages/employee/Insights';
+import Members from './pages/employee/Members';
+import Appraisal from './pages/employee/Appraisal';
+import AppraisalForm from './pages/employee/AppraisalForm';
+import AppraisalView from './pages/employee/AppraisalView';
+import RequestLeave from './pages/employee/RequestLeave';
+import TimeOff from './pages/employee/TimeOff';
+import LeaveHistory from './pages/employee/LeaveHistory';
+import AttendanceTracker from './pages/employee/AttendanceTracker';
+import ProfilePage from './pages/employee/ProfilePage';
+import SendFeedback from './pages/employee/SendFeedback';
+import ReceiveFeedback from './pages/employee/ReceiveFeedback';
+import Leave from './pages/employee/Leave';
+import Hierarchy from './pages/employee/Hierarchy';
+import Policy from './pages/employee/Policy';
 
 // Role-specific dashboards
 import HrDashboard from './pages/hr/HrDashboard';
@@ -85,6 +85,14 @@ function App() {
             </AuthGuard>
           }>
             <Route index element={<RequestLeave />} />
+          </Route>
+          
+          <Route path="/attendance-tracker" element={
+            <AuthGuard>
+              <DashboardLayout />
+            </AuthGuard>
+          }>
+            <Route index element={<AttendanceTracker />} />
           </Route>
           
           <Route path="/leave-history" element={
